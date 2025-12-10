@@ -69,3 +69,8 @@ gem "ferrum", "~> 0.17.1"
 gem "ruby-openai", "~> 8.3"
 gem "aws-sdk-s3", "~> 1.206"
 gem "dotenv-rails", "~> 3.2"
+
+# Element discovery dependencies
+gem "rtesseract", "~> 3.1" # OCR for visual element detection
+# gem "google-cloud-vision", "~> 1.0" # Optional: Google Vision API (requires GCP setup)
+# Note: Using OpenAI Vision API instead (see VisualElementDetectionService#detect_via_vision_api)

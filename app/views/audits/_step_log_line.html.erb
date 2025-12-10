@@ -1,0 +1,6 @@
+<div class="log-line cursor-pointer hover:bg-gray-800 p-1 rounded transition-all duration-200" onclick="showStepDetails(<%= step.step_number %>)" data-step-number="<%= step.step_number %>">
+  <span class="text-gray-500">Step <%= step.step_number %>:</span>
+  <span class="text-white"><%= step.thought %></span>
+  <span class="text-yellow-400">[<%= step.tool_used %>]</span>
+</div>
+

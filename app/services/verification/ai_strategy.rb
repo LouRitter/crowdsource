@@ -4,7 +4,7 @@ require "json"
 class Verification::AIStrategy < Verification::BaseStrategy
   def initialize(task_context)
     super(task_context)
-    @client = OpenAI::Client.new(access_token: ENV.fetch("OPENAI_API_KEY"))
+    @client = OpenAIClient.client
   end
 
   def verify(current_url:, page_content:, recent_steps:)

@@ -1,0 +1,105 @@
+<div class="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 border border-purple-200 dark:border-purple-800 rounded-xl p-6 shadow-lg backdrop-blur-sm animate-fade-in">
+  <div class="flex items-center gap-4 mb-4">
+    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full p-3 shadow-lg">
+      <i data-lucide="palette" class="w-6 h-6 text-white"></i>
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
+        UX Feedback
+        <span class="text-sm font-normal text-gray-600 dark:text-gray-400">
+          by <%= persona_thumbnail('ux_feedback_agent') %> UX Feedback Agent
+        </span>
+      </h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400">Expert analysis based on established UX principles</p>
+    </div>
+  </div>
+
+  <% if ux.is_a?(Hash) %>
+    <% if ux["summary"] %>
+      <div class="mb-6 p-4 bg-white dark:bg-gray-800 rounded-lg border border-purple-200 dark:border-purple-800 shadow-sm">
+        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-2 flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-purple-600 dark:text-purple-400"></i>
+          Summary
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed"><%= ux["summary"] %></p>
+      </div>
+    <% end %>
+
+    <% if ux["strengths"] && ux["strengths"].any? %>
+      <div class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+        <h3 class="font-semibold text-green-800 dark:text-green-200 mb-3 flex items-center gap-2">
+          <i data-lucide="check-circle" class="w-5 h-5"></i>
+          Strengths
+        </h3>
+        <ul class="space-y-2">
+          <% ux["strengths"].each do |strength| %>
+            <li class="text-sm text-green-700 dark:text-green-300 flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+              <span><%= strength %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% if ux["issues"] && ux["issues"].any? %>
+      <div class="mb-6 p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800">
+        <h3 class="font-semibold text-orange-800 dark:text-orange-200 mb-3 flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          Issues
+        </h3>
+        <ul class="space-y-2">
+          <% ux["issues"].each do |issue| %>
+            <li class="text-sm text-orange-700 dark:text-orange-300 flex items-start gap-2">
+              <i data-lucide="x-circle" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+              <span><%= issue %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% if ux["recommendations"] && ux["recommendations"].any? %>
+      <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+        <h3 class="font-semibold text-blue-800 dark:text-blue-200 mb-3 flex items-center gap-2">
+          <i data-lucide="lightbulb" class="w-5 h-5"></i>
+          Recommendations
+        </h3>
+        <ul class="space-y-2">
+          <% ux["recommendations"].each do |rec| %>
+            <li class="text-sm text-blue-700 dark:text-blue-300 flex items-start gap-2">
+              <i data-lucide="arrow-right" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+              <span><%= rec %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% if ux["ux_principles_referenced"] && ux["ux_principles_referenced"].any? %>
+      <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+        <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-3 flex items-center gap-2">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+          UX Principles Referenced
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <% ux["ux_principles_referenced"].each do |principle| %>
+            <span class="px-3 py-1 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs rounded-full border border-gray-200 dark:border-gray-600">
+              <%= principle %>
+            </span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="p-4 bg-white dark:bg-gray-800 rounded-lg border border-purple-200 dark:border-purple-800">
+      <p class="text-gray-700 dark:text-gray-300"><%= ux %></p>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  if (typeof lucide !== 'undefined') {
+    setTimeout(() => lucide.createIcons(), 100);
+  }
+</script>

@@ -1,0 +1,143 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-800 dark:via-purple-800 dark:to-pink-800 rounded-xl p-8 shadow-2xl text-white">
+    <h1 class="text-4xl font-bold mb-2 flex items-center gap-3">
+      <i data-lucide="rocket" class="w-8 h-8"></i>
+      Start New Audit
+    </h1>
+    <p class="text-indigo-100 dark:text-indigo-200">Configure your automated user testing session</p>
+  </div>
+
+  <%= form_with model: @audit, url: audits_path, local: true, class: "space-y-6 bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg border border-gray-200 dark:border-gray-700" do |f| %>
+    <div>
+      <%= f.label :url, class: "block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300 flex items-center gap-2" do %>
+        <i data-lucide="globe" class="w-4 h-4"></i>
+        <span>URL</span>
+      <% end %>
+      <%= f.url_field :url, required: true, placeholder: "https://example.com", 
+          class: "w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent transition-all" %>
+    </div>
+
+    <div>
+      <%= f.label :goal, class: "block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300 flex items-center gap-2" do %>
+        <i data-lucide="target" class="w-4 h-4"></i>
+        <span>Goal</span>
+      <% end %>
+      <%= f.text_area :goal, required: true, 
+          placeholder: "Find the book 'Judo: Seven Steps to Black Belt' and add it to the basket", 
+          rows: 4, 
+          class: "w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent transition-all" %>
+    </div>
+
+    <div>
+      <%= f.label :persona_key, class: "block text-sm font-medium mb-4 text-gray-700 dark:text-gray-300 flex items-center gap-2" do %>
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Persona</span>
+      <% end %>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4" id="persona-selection">
+        <% [
+          ["average_joe", "Average Andy"],
+          ["boomer", "Boomer"],
+          ["zoomer_hacker", "Eliza (QA Engineer)"]
+        ].each do |key, label| %>
+          <label class="persona-option cursor-pointer">
+            <%= f.radio_button :persona_key, key, checked: (@audit.persona_key == key || (@audit.persona_key.blank? && key == "average_joe")), 
+                class: "sr-only persona-radio" %>
+            <div class="persona-card <%= 'selected' if (@audit.persona_key == key || (@audit.persona_key.blank? && key == "average_joe")) %>">
+              <%= persona_preview_html(key) %>
+            </div>
+          </label>
+        <% end %>
+      </div>
+      
+      <div class="mt-4 p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-lg">
+        <div class="flex items-start gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-600 dark:text-indigo-400 mt-0.5 flex-shrink-0"></i>
+          <div class="text-sm text-indigo-800 dark:text-indigo-200">
+            <p class="font-semibold mb-1">Note: UX Feedback Agent</p>
+            <p>The UX Feedback Agent is automatically included in all audits to provide expert UX analysis and recommendations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%= f.submit "Start Audit", class: "w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 px-6 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 transform hover:scale-105 cursor-pointer" do %>
+      <i data-lucide="play" class="w-5 h-5"></i>
+      <span>Start Audit</span>
+    <% end %>
+  <% end %>
+</div>
+
+<script>
+  // Initialize Lucide icons
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
+  
+  // Persona selection handling
+  document.addEventListener('DOMContentLoaded', function() {
+    const personaRadios = document.querySelectorAll('.persona-radio');
+    const personaCards = document.querySelectorAll('.persona-card');
+    
+    personaRadios.forEach(radio => {
+      radio.addEventListener('change', function() {
+        personaCards.forEach(card => card.classList.remove('selected'));
+        if (this.checked) {
+          const card = this.closest('label').querySelector('.persona-card');
+          if (card) {
+            card.classList.add('selected');
+          }
+        }
+      });
+    });
+    
+    // Add click handler to cards
+    personaCards.forEach(card => {
+      card.addEventListener('click', function(e) {
+        const radio = this.closest('label').querySelector('.persona-radio');
+        if (radio) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+  });
+  
+  // Reinitialize icons after Turbo loads
+  document.addEventListener('turbo:load', function() {
+    if (typeof lucide !== 'undefined') {
+      setTimeout(() => lucide.createIcons(), 100);
+    }
+  });
+</script>
+
+<style>
+  .persona-card {
+    transition: all 0.3s ease;
+    opacity: 0.7;
+  }
+  
+  .persona-card:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  
+  .persona-card.selected {
+    opacity: 1;
+    border-color: rgba(99, 102, 241, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  }
+  
+  .persona-preview-card {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+</style>

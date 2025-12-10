@@ -1,0 +1,72 @@
+<div class="step-card bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-4 hover:shadow-lg transition-all duration-200 animate-fade-in" data-step-number="<%= step.step_number %>">
+  <div class="flex gap-4">
+    <!-- Screenshot Thumbnail -->
+    <div class="flex-shrink-0">
+      <% if step.screenshot_base64.present? && step.screenshot_base64.length > 100 %>
+        <div class="relative group">
+          <img src="data:image/png;base64,<%= step.screenshot_base64 %>" 
+               alt="Step <%= step.step_number %>" 
+               class="w-32 h-24 object-cover rounded-lg border-2 border-gray-300 dark:border-gray-600 cursor-pointer hover:scale-105 transition-transform"
+               onclick="showFullScreenshot(<%= step.step_number %>)"
+               loading="lazy">
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 rounded-lg transition-colors flex items-center justify-center">
+            <i data-lucide="zoom-in" class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity"></i>
+          </div>
+        </div>
+      <% else %>
+        <div class="w-32 h-24 bg-gray-200 dark:bg-gray-700 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center">
+          <i data-lucide="image-off" class="w-8 h-8 text-gray-400"></i>
+        </div>
+      <% end %>
+    </div>
+    
+    <!-- Step Details -->
+    <div class="flex-1 min-w-0">
+      <div class="flex items-start justify-between mb-2">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-8 h-8 bg-indigo-600 dark:bg-indigo-500 text-white rounded-full font-bold text-sm">
+            <%= step.step_number %>
+          </span>
+          <span class="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-xs font-semibold rounded flex items-center gap-1">
+            <i data-lucide="mouse-pointer-click" class="w-3 h-3"></i>
+            <%= step.tool_used %>
+          </span>
+        </div>
+      </div>
+      
+      <p class="text-gray-700 dark:text-gray-300 mb-2 text-sm leading-relaxed">
+        <%= step.thought %>
+      </p>
+      
+      <% if step.url_before && step.url_after && step.url_before != step.url_after %>
+        <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2">
+          <i data-lucide="link" class="w-3 h-3"></i>
+          <span class="truncate"><%= step.url_before %></span>
+          <i data-lucide="arrow-right" class="w-3 h-3"></i>
+          <span class="truncate"><%= step.url_after %></span>
+        </div>
+      <% end %>
+      
+      <% if step.feedback.present? %>
+        <% feedback_lines = step.feedback.is_a?(String) ? step.feedback.split(';').map(&:strip).reject(&:empty?) : [] %>
+        <% if feedback_lines.any? %>
+          <div class="mt-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded border-l-2 border-blue-400 dark:border-blue-600">
+            <div class="flex items-center gap-1 mb-1">
+              <i data-lucide="message-square" class="w-3 h-3 text-blue-600 dark:text-blue-400"></i>
+              <span class="text-xs font-semibold text-blue-800 dark:text-blue-200">Feedback:</span>
+            </div>
+            <ul class="text-xs text-blue-700 dark:text-blue-300 space-y-0.5">
+              <% feedback_lines.first(2).each do |fb| %>
+                <li>• <%= truncate(fb, length: 100) %></li>
+              <% end %>
+              <% if feedback_lines.length > 2 %>
+                <li class="text-blue-600 dark:text-blue-400 italic">+ <%= feedback_lines.length - 2 %> more</li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>
+

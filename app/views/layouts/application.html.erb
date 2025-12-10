@@ -21,11 +21,102 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      // Apply dark mode immediately to prevent flash
+      (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200 min-h-screen">
+    <nav class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700 mb-8 transition-colors duration-200">
+      <div class="container mx-auto px-5">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center space-x-8">
+            <%= link_to root_path, class: "text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors flex items-center gap-2" do %>
+              <i data-lucide="home" class="w-4 h-4"></i>
+              <span>Home</span>
+            <% end %>
+            <%= link_to test_scenarios_path, class: "text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors flex items-center gap-2" do %>
+              <i data-lucide="test-tube" class="w-4 h-4"></i>
+              <span>Test Scenarios</span>
+            <% end %>
+            <%= link_to admin_patterns_path, class: "text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors flex items-center gap-2" do %>
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>UI Patterns</span>
+            <% end %>
+          </div>
+          <button id="dark-mode-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle dark mode">
+            <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main class="container mx-auto mt-8 px-5">
       <%= yield %>
     </main>
+    <script>
+      // Apply dark mode immediately to prevent flash
+      (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200 min-h-screen">
+    <script>
+      // Initialize Lucide icons
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      
+      // Dark mode toggle function
+      function setupDarkModeToggle() {
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const html = document.documentElement;
+        
+        if (darkModeToggle && !darkModeToggle.dataset.listenerAttached) {
+          darkModeToggle.dataset.listenerAttached = 'true';
+          
+          darkModeToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Reinitialize icons after toggle
+            if (typeof lucide !== 'undefined') {
+              setTimeout(() => lucide.createIcons(), 50);
+            }
+          });
+        }
+      }
+      
+      // Setup on DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupDarkModeToggle);
+      } else {
+        setupDarkModeToggle();
+      }
+      
+      // Re-setup after Turbo navigation
+      document.addEventListener('turbo:load', function() {
+        if (typeof lucide !== 'undefined') {
+          setTimeout(() => lucide.createIcons(), 100);
+        }
+        setupDarkModeToggle();
+      });
+    </script>
   </body>
 </html>

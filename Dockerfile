@@ -14,9 +14,9 @@ FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 # Rails app lives here
 WORKDIR /rails
 
-# Install base packages + CHROMIUM (Vital for Ferrum)
+# Install base packages + CHROMIUM (Vital for Ferrum) + TESSERACT (OCR for visual element detection)
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client chromium chromium-driver && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client chromium chromium-driver tesseract-ocr libtesseract-dev && \
     ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
