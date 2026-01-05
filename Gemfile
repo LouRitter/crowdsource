@@ -67,7 +67,7 @@ end
 
 gem "ferrum", "~> 0.17.1"
 gem "ruby-openai", "~> 8.3"
-gem "aws-sdk-s3", "~> 1.206"
+gem "aws-sdk-s3", "~> 1.210"
 gem "dotenv-rails", "~> 3.2"
 
 # Element discovery dependencies
