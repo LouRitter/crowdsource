@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Portal - Dashboard</title>
+  <style>
+    #notifications-modal {
+      display: none;
+      border: 1px solid #333;
+      padding: 16px;
+    }
+    #notifications-modal[data-open="true"] {
+      display: block;
+    }
+    #current-time {
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="dashboard-heading">Dashboard</h1>
+  <p data-testid="current-time">Server time: <span id="current-time-value"></span></p>
+  <button id="notifications-button" type="button">Notifications</button>
+
+  <div id="notifications-modal" role="dialog" aria-modal="true" aria-label="Notifications" data-open="false">
+    <p>You have 3 new notifications</p>
+    <button id="notifications-close" type="button">Close</button>
+  </div>
+
+  <script>
+    if (localStorage.getItem("acme_auth") !== "1") {
+      window.location.href = "login.html";
+    }
+    document.getElementById("current-time-value").textContent = new Date().toISOString();
+    document.getElementById("notifications-button").addEventListener("click", function () {
+      document.getElementById("notifications-modal").setAttribute("data-open", "true");
+    });
+    document.getElementById("notifications-close").addEventListener("click", function () {
+      document.getElementById("notifications-modal").setAttribute("data-open", "false");
+    });
+  </script>
+</body>
+</html>

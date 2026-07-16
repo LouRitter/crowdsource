@@ -1,0 +1,32 @@
+# Example review-items.yaml -- ambiguities discover.py (Phase 2/3) records instead of
+# guessing. A human resolves each item, then edits inventory.generated.yaml before
+# saving it as inventory.approved.yaml.
+review_items:
+  - type: ambiguous_selector
+    page: user-list
+    description: Two buttons named "View Details" were found on the user list rows.
+    suggested_action: Add a stable data-testid selector per row (e.g. data-testid="view-details-{user_id}").
+    severity: warning
+
+  - type: destructive_action_detected
+    page: user-list
+    description: >-
+      A button named "Invite User" matched the safety blocklist term "invite" and was
+      left disabled in the generated inventory.
+    suggested_action: >-
+      If this action is safe to include (e.g. it only opens a form and does not send
+      anything), set enabled: true and override_blocklist: true explicitly on this
+      interaction after confirming with the client.
+    severity: warning
+
+  - type: dynamic_record_id
+    page: user-detail
+    description: "Route /users/{id} was visited via 12 distinct record IDs and grouped into a single page entry."
+    suggested_action: Confirm the representative record ID used for capture is a realistic, non-sensitive example (e.g. a seeded demo user, not real client data).
+    severity: info
+
+  - type: unusual_component
+    page: user-detail
+    description: The "Activity Timeline" panel renders inside a <canvas> element; content could not be inspected via the DOM.
+    suggested_action: Manually verify this panel's screenshot looks correct; DOM-based masking of unstable content will not work inside the canvas.
+    severity: warning

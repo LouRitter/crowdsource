@@ -1,0 +1,86 @@
+# Example of a human-approved inventory: the same discovery output as
+# acme.example.inventory.generated.yaml, after a reviewer worked through
+# acme.example.review-items.yaml. Differences from the generated version:
+#   - user-detail now points at a concrete, seeded demo record instead of a
+#     placeholder {id}.
+#   - invite-user stays disabled (the reviewer decided it's out of scope for now);
+#     approval must be explicit and visible, never assumed.
+#   - open-filter-drawer's selector was tightened after the reviewer added a
+#     data-testid attribute to the button.
+client: acme
+base_url: https://acme-staging.example.com
+generated_at: 2026-07-16T10:00:00Z
+groups:
+  - name: Dashboard
+    order: 10
+    pages:
+      - id: dashboard-home
+        name: Dashboard Home
+        order: 10
+        url: /dashboard
+        discovered_from: sidebar
+        heading: Dashboard
+        enabled: true
+        interactions:
+          - id: open-notifications
+            name: Notifications Modal
+            order: 10
+            action:
+              type: click
+              selector:
+                role: button
+                name: Notifications
+            wait_for:
+              role: dialog
+            reset:
+              type: click
+              selector:
+                role: button
+                name: Close
+            enabled: true
+  - name: Users
+    order: 20
+    pages:
+      - id: user-list
+        name: User List
+        order: 10
+        url: /users
+        discovered_from: sidebar
+        heading: Users
+        enabled: true
+        interactions:
+          - id: open-filter-drawer
+            name: Filter Drawer
+            order: 10
+            action:
+              type: click
+              selector:
+                test_id: open-filters-button
+            wait_for:
+              role: complementary
+              name: Filters
+            reset:
+              type: click
+              selector:
+                role: button
+                name: Close filters
+            enabled: true
+          - id: invite-user
+            name: Invite User
+            order: 20
+            action:
+              type: click
+              selector:
+                role: button
+                name: Invite User
+            wait_for:
+              role: dialog
+            enabled: false
+            notes: "Left disabled per reviewer decision on 2026-07-16; re-enable with override_blocklist: true if this becomes in scope."
+      - id: user-detail
+        name: User Detail
+        order: 20
+        url: /users/demo-1001
+        discovered_from: user-list-row-click
+        heading: User Detail
+        enabled: true

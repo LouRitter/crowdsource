@@ -1,0 +1,66 @@
+# Example ClientConfig for the fictional "Acme Pharmaceuticals" client portal.
+# Copy this file to clients/<client-id>.yaml and adjust for a real client.
+# Never put literal credentials in this file -- see authentication.username_env /
+# password_env below, and README.md's "Authentication" section.
+
+client:
+  id: acme
+  name: Acme Pharmaceuticals
+
+environment:
+  name: staging
+  base_url: https://acme-staging.example.com
+
+authentication:
+  strategy: password_form
+  login_url: /login
+  username_env: ACME_USERNAME
+  password_env: ACME_PASSWORD
+  username_selector:
+    css: "#username"
+  password_selector:
+    css: "#password"
+  submit_selector:
+    role: button
+    name: Log in
+  success_selector:
+    role: heading
+    name: Dashboard
+  storage_state_path: .auth/acme.json
+
+browser:
+  headless: true
+  viewport:
+    width: 1440
+    height: 1100
+  device_scale_factor: 1
+  timeout_ms: 30000
+  locale: en-US
+  timezone_id: UTC
+
+discovery:
+  seed_paths:
+    - /
+  max_depth: 5
+  max_pages: 200
+  allowed_hosts:
+    - acme-staging.example.com
+  ignored_paths:
+    - /logout
+    - /admin/destructive-actions
+  extra_blocked_terms: []
+
+screenshots:
+  full_page: false
+  disable_animations: true
+  mask_selectors:
+    - "[data-testid='current-time']"
+    - ".toast-container"
+  wait_after_ms: 250
+  retry_count: 2
+  continue_on_error: true
+
+powerpoint:
+  template_path: templates/portal-review-template.pptx
+  include_table_of_contents: true
+  include_section_slides: true

@@ -1,0 +1,161 @@
+{
+  "run_id": "20260716T100512Z",
+  "client_id": "acme",
+  "pipeline_version": "0.1.0",
+  "git_commit": "a1b2c3d",
+  "generated_at": "2026-07-16T10:06:01Z",
+  "environment": {
+    "name": "staging",
+    "base_url": "https://acme-staging.example.com"
+  },
+  "browser": {
+    "headless": true,
+    "viewport_width": 1440,
+    "viewport_height": 1100,
+    "device_scale_factor": 1.0,
+    "locale": "en-US",
+    "timezone_id": "UTC"
+  },
+  "screenshots": [
+    {
+      "definition": {
+        "group_name": "Dashboard",
+        "group_order": 10,
+        "page_id": "dashboard-home",
+        "page_name": "Dashboard Home",
+        "page_order": 10,
+        "interaction_id": null,
+        "interaction_name": null,
+        "interaction_order": null,
+        "url": "https://acme-staging.example.com/dashboard",
+        "route": "/dashboard",
+        "full_page": false,
+        "ready_selector": null,
+        "mask_selectors": [
+          "[data-testid='current-time']",
+          ".toast-container"
+        ],
+        "relative_path": "010-dashboard/010-dashboard-home.png"
+      },
+      "status": "captured",
+      "attempt": 1,
+      "duration_ms": 482.3,
+      "error_category": null,
+      "error_message": null,
+      "debug_screenshot_path": null,
+      "debug_html_path": null
+    },
+    {
+      "definition": {
+        "group_name": "Dashboard",
+        "group_order": 10,
+        "page_id": "dashboard-home",
+        "page_name": "Dashboard Home",
+        "page_order": 10,
+        "interaction_id": "open-notifications",
+        "interaction_name": "Notifications Modal",
+        "interaction_order": 20,
+        "url": "https://acme-staging.example.com/dashboard",
+        "route": "/dashboard",
+        "full_page": false,
+        "ready_selector": null,
+        "mask_selectors": [
+          "[data-testid='current-time']",
+          ".toast-container"
+        ],
+        "relative_path": "010-dashboard/020-dashboard-home--notifications-modal.png"
+      },
+      "status": "captured",
+      "attempt": 1,
+      "duration_ms": 482.3,
+      "error_category": null,
+      "error_message": null,
+      "debug_screenshot_path": null,
+      "debug_html_path": null
+    },
+    {
+      "definition": {
+        "group_name": "Users",
+        "group_order": 20,
+        "page_id": "user-list",
+        "page_name": "User List",
+        "page_order": 10,
+        "interaction_id": null,
+        "interaction_name": null,
+        "interaction_order": null,
+        "url": "https://acme-staging.example.com/users",
+        "route": "/users",
+        "full_page": false,
+        "ready_selector": null,
+        "mask_selectors": [
+          "[data-testid='current-time']",
+          ".toast-container"
+        ],
+        "relative_path": "020-users/010-user-list.png"
+      },
+      "status": "captured",
+      "attempt": 1,
+      "duration_ms": 482.3,
+      "error_category": null,
+      "error_message": null,
+      "debug_screenshot_path": null,
+      "debug_html_path": null
+    },
+    {
+      "definition": {
+        "group_name": "Users",
+        "group_order": 20,
+        "page_id": "user-list",
+        "page_name": "User List",
+        "page_order": 10,
+        "interaction_id": "open-filter-drawer",
+        "interaction_name": "Filter Drawer",
+        "interaction_order": 20,
+        "url": "https://acme-staging.example.com/users",
+        "route": "/users",
+        "full_page": false,
+        "ready_selector": null,
+        "mask_selectors": [
+          "[data-testid='current-time']",
+          ".toast-container"
+        ],
+        "relative_path": "020-users/020-user-list--filter-drawer.png"
+      },
+      "status": "captured",
+      "attempt": 1,
+      "duration_ms": 482.3,
+      "error_category": null,
+      "error_message": null,
+      "debug_screenshot_path": null,
+      "debug_html_path": null
+    },
+    {
+      "definition": {
+        "group_name": "Users",
+        "group_order": 20,
+        "page_id": "user-detail",
+        "page_name": "User Detail",
+        "page_order": 20,
+        "interaction_id": null,
+        "interaction_name": null,
+        "interaction_order": null,
+        "url": "https://acme-staging.example.com/users/demo-1001",
+        "route": "/users/demo-1001",
+        "full_page": false,
+        "ready_selector": null,
+        "mask_selectors": [
+          "[data-testid='current-time']",
+          ".toast-container"
+        ],
+        "relative_path": "020-users/030-user-detail.png"
+      },
+      "status": "captured",
+      "attempt": 1,
+      "duration_ms": 482.3,
+      "error_category": null,
+      "error_message": null,
+      "debug_screenshot_path": null,
+      "debug_html_path": null
+    }
+  ]
+}

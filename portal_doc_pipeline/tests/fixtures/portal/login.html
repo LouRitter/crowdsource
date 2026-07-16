@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme Portal - Log in</title>
+</head>
+<body>
+  <h1>Acme Portal</h1>
+  <form id="login-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" />
+    <button id="login-submit" type="submit">Log in</button>
+  </form>
+  <p id="login-error" style="display:none; color:red;">Invalid credentials</p>
+
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var username = document.getElementById("username").value;
+      var password = document.getElementById("password").value;
+      if (username === "demo" && password === "demo123") {
+        localStorage.setItem("acme_auth", "1");
+        window.location.href = "dashboard.html";
+      } else {
+        document.getElementById("login-error").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

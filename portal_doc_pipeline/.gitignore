@@ -1,0 +1,12 @@
+# Runtime artifacts
+output/
+.auth/
+*.egg-info/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Pytest
+.pytest_cache/

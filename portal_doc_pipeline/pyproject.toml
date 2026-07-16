@@ -1,0 +1,35 @@
+[project]
+name = "portal-doc-pipeline"
+version = "0.1.0"
+description = "Repeatable automation pipeline for documenting authenticated client web portals (discovery, screenshots, PowerPoint decks)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.44",
+    "pydantic>=2.6",
+    "PyYAML>=6.0",
+    "python-pptx>=0.6.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+# Only entry points for implemented phases are registered here. discover.py,
+# validate_inventory.py, build_deck.py, and pipeline.py exist as documented stubs
+# (see their module docstrings and README.md's roadmap) but are not yet wired up as
+# installed commands -- run them with `python -m portal_doc_pipeline.<name>` if you
+# want to see the planned CLI surface ahead of implementation.
+portal-screenshot = "portal_doc_pipeline.screenshot:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,87 @@
+# Example of what discover.py will produce (Phase 2/3, not yet implemented) for the
+# fictional Acme portal, before any human review. Compare with
+# acme.example.inventory.approved.yaml to see the kind of edits a reviewer typically
+# makes: disabling an ambiguous interaction, fixing a brittle selector, and re-ordering.
+client: acme
+base_url: https://acme-staging.example.com
+generated_at: 2026-07-16T10:00:00Z
+groups:
+  - name: Dashboard
+    order: 10
+    pages:
+      - id: dashboard-home
+        name: Dashboard Home
+        order: 10
+        url: /dashboard
+        discovered_from: sidebar
+        heading: Dashboard
+        enabled: true
+        interactions:
+          - id: open-notifications
+            name: Notifications Modal
+            order: 10
+            action:
+              type: click
+              selector:
+                role: button
+                name: Notifications
+            wait_for:
+              role: dialog
+            reset:
+              type: click
+              selector:
+                role: button
+                name: Close
+            enabled: true
+  - name: Users
+    order: 20
+    pages:
+      - id: user-list
+        name: User List
+        order: 10
+        url: /users
+        discovered_from: sidebar
+        heading: Users
+        enabled: true
+        interactions:
+          - id: open-filter-drawer
+            name: Filter Drawer
+            order: 10
+            action:
+              type: click
+              selector:
+                role: button
+                name: Filters
+            wait_for:
+              role: complementary
+              name: Filters
+            reset:
+              type: click
+              selector:
+                role: button
+                name: Close filters
+            enabled: true
+          # Discovered on a record-detail page but flagged for review because the
+          # accessible name matched the safety blocklist ("Invite") -- see
+          # review-items.example.yaml. It stays disabled until a human sets
+          # enabled/override_blocklist explicitly.
+          - id: invite-user
+            name: Invite User
+            order: 20
+            action:
+              type: click
+              selector:
+                role: button
+                name: Invite User
+            wait_for:
+              role: dialog
+            enabled: false
+      - id: user-detail
+        name: User Detail
+        order: 20
+        # Grouped: /users/1042, /users/1043, ... all normalize to this single
+        # dynamic-record-id route rather than one page per user.
+        url: /users/{id}
+        discovered_from: user-list-row-click
+        heading: User Detail
+        enabled: true
